@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Traffic — Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ── Top Bar ── -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <div class="dot"></div>
+            🚦 &nbsp;Smart Traffic Control
+        </div>
+        <div class="topbar-right">
+            <span id="adminEmail" style="color: var(--text-accent);">loading...</span>
+            <a href="display.html" class="btn btn-primary" style="font-size:11px;padding:7px 16px;letter-spacing:1.5px;">
+        📺 Live Display
+      </a>
+            <button class="btn btn-danger" id="logoutBtn">⏻ Logout</button>
+        </div>
+    </header>
+
+    <!-- ── Main Content ── -->
+    <main class="dashboard-main">
+
+        <!-- ── Sidebar: Traffic Input Controls ── -->
+        <aside class="sidebar">
+            <h3>// Vehicle Input</h3>
+
+            <div class="road-inputs">
+                <!-- Road A -->
+                <div class="road-input-card">
+                    <div class="road-label">
+                        <div class="road-badge badge-a">A</div>
+                        <span class="road-name">Road A — North</span>
+                    </div>
+                    <input type="number" id="countA" placeholder="0" min="0" max="9999" />
+                </div>
+
+                <!-- Road B -->
+                <div class="road-input-card">
+                    <div class="road-label">
+                        <div class="road-badge badge-b">B</div>
+                        <span class="road-name">Road B — South</span>
+                    </div>
+                    <input type="number" id="countB" placeholder="0" min="0" max="9999" />
+                </div>
+
+                <!-- Road C -->
+                <div class="road-input-card">
+                    <div class="road-label">
+                        <div class="road-badge badge-c">C</div>
+                        <span class="road-name">Road C — East</span>
+                    </div>
+                    <input type="number" id="countC" placeholder="0" min="0" max="9999" />
+                </div>
+
+                <!-- Road D -->
+                <div class="road-input-card">
+                    <div class="road-label">
+                        <div class="road-badge badge-d">D</div>
+                        <span class="road-name">Road D — West</span>
+                    </div>
+                    <input type="number" id="countD" placeholder="0" min="0" max="9999" />
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <button class="btn btn-success" id="updateBtn" style="width:100%;margin-bottom:12px;">
+        ↑ &nbsp;Update Traffic Data
+      </button>
+
+            <!-- Status Message -->
+            <div id="statusMsg" class="status-msg hidden"></div>
+
+            <!-- Info Panel -->
+            <div style="margin-top:24px;padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);">
+                <p style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.8;letter-spacing:0.5px;">
+                    ◉ Highest traffic road gets <span style="color:var(--green);font-weight:700;">GREEN</span> light<br> ◉ All other roads get <span style="color:var(--red);">RED</span> light<br> ◉ Switches every <span style="color:var(--yellow);">30 seconds</span>                    automatically<br> ◉ Data syncs live to Firebase
+                </p>
+            </div>
+        </aside>
+
+        <!-- ── Simulation Area ── -->
+        <section class="sim-area">
+
+            <!-- Section Header -->
+            <div class="sim-header">
+                <h2>Traffic Light Simulation</h2>
+                <div class="timer-badge">
+                    ⏱ Next switch in <span class="timer-val" id="timerDisplay">30</span>s
+                </div>
+            </div>
+
+            <!-- Info Stats Row -->
+            <div class="info-row">
+                <div class="info-card">
+                    <div class="label">Active Green</div>
+                    <div class="value green" id="activeGreen">—</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Total Vehicles</div>
+                    <div class="value blue" id="totalVehicles">0</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">Cycle Count</div>
+                    <div class="value" id="cycleCount">0</div>
+                </div>
+                <div class="info-card">
+                    <div class="label">System Status</div>
+                    <div class="value" id="sysStatus" style="font-size:14px;padding-top:6px;color:var(--green);">RUNNING</div>
+                </div>
+            </div>
+
+            <!-- ── Traffic Lights Grid ── -->
+            <div class="lights-grid">
+
+                <!-- Road A -->
+                <div class="light-card" id="card-A">
+                    <div class="light-card-header">
+                        <div class="road-badge badge-a" style="width:32px;height:32px;font-size:14px;border-radius:8px;">A</div>
+                        <div class="info">
+                            <div class="road-title">Road A</div>
+                            <div class="vehicle-count" id="count-A">0 vehicles</div>
+                        </div>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light-bulb bulb-red" id="red-A"></div>
+                        <div class="light-bulb bulb-yellow" id="yellow-A"></div>
+                        <div class="light-bulb bulb-green" id="green-A"></div>
+                    </div>
+                    <div class="status-label stop" id="label-A">STOP</div>
+                </div>
+
+                <!-- Road B -->
+                <div class="light-card" id="card-B">
+                    <div class="light-card-header">
+                        <div class="road-badge badge-b" style="width:32px;height:32px;font-size:14px;border-radius:8px;">B</div>
+                        <div class="info">
+                            <div class="road-title">Road B</div>
+                            <div class="vehicle-count" id="count-B">0 vehicles</div>
+                        </div>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light-bulb bulb-red" id="red-B"></div>
+                        <div class="light-bulb bulb-yellow" id="yellow-B"></div>
+                        <div class="light-bulb bulb-green" id="green-B"></div>
+                    </div>
+                    <div class="status-label stop" id="label-B">STOP</div>
+                </div>
+
+                <!-- Road C -->
+                <div class="light-card" id="card-C">
+                    <div class="light-card-header">
+                        <div class="road-badge badge-c" style="width:32px;height:32px;font-size:14px;border-radius:8px;">C</div>
+                        <div class="info">
+                            <div class="road-title">Road C</div>
+                            <div class="vehicle-count" id="count-C">0 vehicles</div>
+                        </div>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light-bulb bulb-red" id="red-C"></div>
+                        <div class="light-bulb bulb-yellow" id="yellow-C"></div>
+                        <div class="light-bulb bulb-green" id="green-C"></div>
+                    </div>
+                    <div class="status-label stop" id="label-C">STOP</div>
+                </div>
+
+                <!-- Road D -->
+                <div class="light-card" id="card-D">
+                    <div class="light-card-header">
+                        <div class="road-badge badge-d" style="width:32px;height:32px;font-size:14px;border-radius:8px;">D</div>
+                        <div class="info">
+                            <div class="road-title">Road D</div>
+                            <div class="vehicle-count" id="count-D">0 vehicles</div>
+                        </div>
+                    </div>
+                    <div class="traffic-light">
+                        <div class="light-bulb bulb-red" id="red-D"></div>
+                        <div class="light-bulb bulb-yellow" id="yellow-D"></div>
+                        <div class="light-bulb bulb-green" id="green-D"></div>
+                    </div>
+                    <div class="status-label stop" id="label-D">STOP</div>
+                </div>
+
+            </div>
+            <!-- /.lights-grid -->
+
+        </section>
+        <!-- /.sim-area -->
+
+    </main>
+
+    <!-- Firebase + Dashboard Script -->
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Traffic — Live Display</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="display-page">
+
+    <!-- ── Header ── -->
+    <div class="display-header">
+        <div class="live-dot">LIVE FEED</div>
+        <div class="eyebrow">Smart Traffic Control System</div>
+        <h1>🚦 Real-Time Traffic Monitor</h1>
+        <p class="subtitle">Data streams from Firebase Realtime Database · Auto-refreshing</p>
+    </div>
+
+    <!-- ── Traffic Lights (Live) ── -->
+    <div class="display-lights-grid">
+
+        <!-- Road A -->
+        <div class="display-light-card" id="dcard-A">
+            <div class="road-name-big">Road A</div>
+            <div class="traffic-light">
+                <div class="light-bulb bulb-red" id="dred-A"></div>
+                <div class="light-bulb bulb-yellow" id="dyellow-A"></div>
+                <div class="light-bulb bulb-green" id="dgreen-A"></div>
+            </div>
+            <div class="display-vehicle-count">
+                <span id="dvehicle-A">0</span> vehicles
+            </div>
+            <div class="status-label stop" id="dlabel-A">STOP</div>
+        </div>
+
+        <!-- Road B -->
+        <div class="display-light-card" id="dcard-B">
+            <div class="road-name-big">Road B</div>
+            <div class="traffic-light">
+                <div class="light-bulb bulb-red" id="dred-B"></div>
+                <div class="light-bulb bulb-yellow" id="dyellow-B"></div>
+                <div class="light-bulb bulb-green" id="dgreen-B"></div>
+            </div>
+            <div class="display-vehicle-count">
+                <span id="dvehicle-B">0</span> vehicles
+            </div>
+            <div class="status-label stop" id="dlabel-B">STOP</div>
+        </div>
+
+        <!-- Road C -->
+        <div class="display-light-card" id="dcard-C">
+            <div class="road-name-big">Road C</div>
+            <div class="traffic-light">
+                <div class="light-bulb bulb-red" id="dred-C"></div>
+                <div class="light-bulb bulb-yellow" id="dyellow-C"></div>
+                <div class="light-bulb bulb-green" id="dgreen-C"></div>
+            </div>
+            <div class="display-vehicle-count">
+                <span id="dvehicle-C">0</span> vehicles
+            </div>
+            <div class="status-label stop" id="dlabel-C">STOP</div>
+        </div>
+
+        <!-- Road D -->
+        <div class="display-light-card" id="dcard-D">
+            <div class="road-name-big">Road D</div>
+            <div class="traffic-light">
+                <div class="light-bulb bulb-red" id="dred-D"></div>
+                <div class="light-bulb bulb-yellow" id="dyellow-D"></div>
+                <div class="light-bulb bulb-green" id="dgreen-D"></div>
+            </div>
+            <div class="display-vehicle-count">
+                <span id="dvehicle-D">0</span> vehicles
+            </div>
+            <div class="status-label stop" id="dlabel-D">STOP</div>
+        </div>
+
+    </div>
+    <!-- /.display-lights-grid -->
+
+    <!-- Footer / Last Update -->
+    <p class="display-footer" id="lastUpdated">Waiting for data...</p>
+
+    <div style="margin-top:24px;">
+        <a href="index.html" class="btn btn-primary" style="font-size:12px;padding:8px 20px;">⬅ Admin Login</a>
+    </div>
+
+    <!-- Firebase Listener -->
+    <script type="module">
+        import { db } from './firebase.js'; import { ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"; const ROADS = ['A', 'B', 'C', 'D']; const DB_PATH = 'trafficData'; // ── Listen to vehicle counts ────────────────────────
+        onValue(ref(db, DB_PATH + '/counts'), (snapshot) => { if (!snapshot.exists()) return; const data = snapshot.val(); ROADS.forEach((road) => { const count = data[road] || 0; document.getElementById(`dvehicle-${road}`).textContent = count; }); });
+        // ── Listen to active green road ───────────────────── onValue(ref(db, DB_PATH + '/activeGreen'), (snapshot) => { if (!snapshot.exists()) return; const greenRoad = snapshot.val(); // Update all road cards ROADS.forEach((road) => { const isGreen
+        = road === greenRoad; const card = document.getElementById(`dcard-${road}`); const label = document.getElementById(`dlabel-${road}`); const redBulb = document.getElementById(`dred-${road}`); const ylwBulb = document.getElementById(`dyellow-${road}`);
+        const grnBulb = document.getElementById(`dgreen-${road}`); if (isGreen) { card.classList.add('green-active'); label.className = 'status-label go'; label.textContent = 'GO'; redBulb.classList.remove('on'); ylwBulb.classList.remove('on'); grnBulb.classList.add('on');
+        } else { card.classList.remove('green-active'); label.className = 'status-label stop'; label.textContent = 'STOP'; redBulb.classList.add('on'); ylwBulb.classList.remove('on'); grnBulb.classList.remove('on'); } }); }); // ── Listen to last updated
+        timestamp ──────────────── onValue(ref(db, DB_PATH + '/lastUpdated'), (snapshot) => { if (!snapshot.exists()) return; const iso = snapshot.val(); const dt = new Date(iso); document.getElementById('lastUpdated').textContent = `Last updated: ${dt.toLocaleTimeString()}
+        on ${dt.toLocaleDateString()}`; });
+    </script>
+
+</body>
+
+</html>

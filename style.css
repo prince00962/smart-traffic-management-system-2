@@ -1,0 +1,908 @@
+/* ============================================================
+   style.css — Smart Traffic Light Control System
+   Theme: Industrial / Command Center — Dark with vivid signals
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────── */
+
+:root {
+    --bg-base: #0a0c10;
+    --bg-panel: #111318;
+    --bg-card: #181b22;
+    --border: #252830;
+    --border-glow: #2e3340;
+    --text-primary: #e8eaf0;
+    --text-muted: #6b7080;
+    --text-accent: #8892a4;
+    --green: #00e676;
+    --red: #ff1744;
+    --yellow: #ffea00;
+    --blue: #448aff;
+    --green-glow: 0 0 20px #00e67688, 0 0 50px #00e67640;
+    --red-glow: 0 0 20px #ff174488, 0 0 50px #ff174440;
+    --yellow-glow: 0 0 20px #ffea0088, 0 0 50px #ffea0040;
+    --blue-glow: 0 0 16px #448aff66;
+    --radius: 8px;
+    --radius-lg: 14px;
+    --font-display: 'Rajdhani', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+}
+
+
+/* ── Reset ──────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-display);
+    background: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+
+/* ── Scanline overlay (aesthetic) ───────────────────────── */
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient( 0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.08) 2px, rgba(0, 0, 0, 0.08) 4px);
+    pointer-events: none;
+    z-index: 1000;
+}
+
+
+/* ── Utility ─────────────────────────────────────────────── */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ── Login Page ──────────────────────────────────────────── */
+
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, #0d1a2e 0%, transparent 70%), var(--bg-base);
+    padding: 20px;
+}
+
+.login-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-glow);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 0 60px rgba(68, 138, 255, 0.08), 0 20px 60px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+}
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.login-logo .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glow);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.login-logo h1 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.login-logo h1 span {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+}
+
+.login-box h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.login-box p {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: var(--font-mono);
+    margin-bottom: 32px;
+    letter-spacing: 0.5px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+}
+
+.form-group input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(68, 138, 255, 0.15);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    padding: 13px 24px;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-primary {
+    width: 100%;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(68, 138, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background: #5c9aff;
+    box-shadow: var(--blue-glow);
+    transform: translateY(-1px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 8px 18px;
+    font-size: 12px;
+}
+
+.btn-danger:hover {
+    background: rgba(255, 23, 68, 0.1);
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.2);
+}
+
+.btn-success {
+    background: var(--green);
+    color: #000;
+    box-shadow: 0 4px 16px rgba(0, 230, 118, 0.25);
+}
+
+.btn-success:hover {
+    background: #33eb91;
+    box-shadow: var(--green-glow);
+    transform: translateY(-1px);
+}
+
+.error-msg {
+    background: rgba(255, 23, 68, 0.12);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    color: #ff6b8a;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    margin-top: 16px;
+    letter-spacing: 0.3px;
+}
+
+
+/* ── Dashboard Layout ─────────────────────────────────── */
+
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.topbar-brand .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: var(--green-glow);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.dashboard-main {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 0;
+    flex: 1;
+}
+
+.sidebar {
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    padding: 28px 24px;
+    overflow-y: auto;
+}
+
+.sidebar h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    margin-bottom: 20px;
+}
+
+.road-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.road-input-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    transition: border-color 0.2s;
+}
+
+.road-input-card:focus-within {
+    border-color: var(--blue);
+}
+
+.road-input-card .road-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.road-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.badge-a {
+    background: rgba(68, 138, 255, 0.2);
+    color: var(--blue);
+}
+
+.badge-b {
+    background: rgba(0, 230, 118, 0.2);
+    color: var(--green);
+}
+
+.badge-c {
+    background: rgba(255, 234, 0, 0.15);
+    color: var(--yellow);
+}
+
+.badge-d {
+    background: rgba(255, 23, 68, 0.2);
+    color: #ff6b8a;
+}
+
+.road-input-card .road-name {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.road-input-card input[type="number"] {
+    width: 100%;
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.road-input-card input[type="number"]:focus {
+    border-color: var(--blue);
+}
+
+.road-input-card input[type="number"]::-webkit-inner-spin-button,
+.road-input-card input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+.status-msg {
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 0.5px;
+}
+
+.status-success {
+    background: rgba(0, 230, 118, 0.12);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+    color: var(--green);
+}
+
+.status-error {
+    background: rgba(255, 23, 68, 0.12);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    color: #ff6b8a;
+}
+
+
+/* ── Simulation Area ─────────────────────────────────── */
+
+.sim-area {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sim-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sim-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.timer-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.timer-badge .timer-val {
+    color: var(--yellow);
+    font-weight: 700;
+    font-size: 16px;
+    min-width: 28px;
+    text-align: right;
+    text-shadow: 0 0 10px rgba(255, 234, 0, 0.5);
+}
+
+
+/* ── Traffic Light Grid ───────────────────────────────── */
+
+.lights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.light-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.light-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--border);
+    transition: background 0.3s;
+}
+
+.light-card.green-active {
+    border-color: rgba(0, 230, 118, 0.4);
+    box-shadow: 0 0 30px rgba(0, 230, 118, 0.1);
+}
+
+.light-card.green-active::before {
+    background: var(--green);
+    box-shadow: var(--green-glow);
+}
+
+.light-card.red-active {
+    border-color: rgba(255, 23, 68, 0.2);
+}
+
+.light-card.red-active::before {
+    background: var(--red);
+}
+
+.light-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.light-card-header .road-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+.light-card-header .info {
+    flex: 1;
+}
+
+.light-card-header .info .road-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.light-card-header .info .vehicle-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+
+/* Traffic Light Housing */
+
+.traffic-light {
+    background: #0d0e11;
+    border: 3px solid #1a1d24;
+    border-radius: 20px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+
+/* Mounting bracket visual */
+
+.traffic-light::before,
+.traffic-light::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    background: #1a1d24;
+    border-radius: 3px;
+}
+
+.traffic-light::before {
+    top: -12px;
+    height: 12px;
+}
+
+.traffic-light::after {
+    bottom: -12px;
+    height: 12px;
+}
+
+.light-bulb {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    transition: background 0.4s, box-shadow 0.4s, opacity 0.4s;
+}
+
+
+/* Default — all dim */
+
+.bulb-red {
+    background: #3d0a10;
+}
+
+.bulb-yellow {
+    background: #3d3000;
+}
+
+.bulb-green {
+    background: #003d1a;
+}
+
+
+/* Active states */
+
+.bulb-red.on {
+    background: var(--red);
+    box-shadow: var(--red-glow);
+}
+
+.bulb-yellow.on {
+    background: var(--yellow);
+    box-shadow: var(--yellow-glow);
+}
+
+.bulb-green.on {
+    background: var(--green);
+    box-shadow: var(--green-glow);
+}
+
+
+/* Status label */
+
+.status-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+}
+
+.status-label.go {
+    color: var(--green);
+    background: rgba(0, 230, 118, 0.12);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.status-label.stop {
+    color: var(--red);
+    background: rgba(255, 23, 68, 0.12);
+    border: 1px solid rgba(255, 23, 68, 0.25);
+}
+
+
+/* ── Info Row ─────────────────────────────────────────── */
+
+.info-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+}
+
+.info-card .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    margin-bottom: 8px;
+}
+
+.info-card .value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+}
+
+.info-card .value.green {
+    color: var(--green);
+    text-shadow: 0 0 12px rgba(0, 230, 118, 0.4);
+}
+
+.info-card .value.blue {
+    color: var(--blue);
+    text-shadow: 0 0 12px rgba(68, 138, 255, 0.4);
+}
+
+
+/* ── Display Page ─────────────────────────────────────── */
+
+.display-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #030d1a 0%, transparent 60%), var(--bg-base);
+}
+
+.display-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.display-header .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.display-header h1 {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.display-header .subtitle {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 230, 118, 0.1);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.live-dot::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 1.5s infinite;
+}
+
+.display-lights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+}
+
+.display-light-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    transition: all 0.4s;
+}
+
+.display-light-card.green-active {
+    border-color: rgba(0, 230, 118, 0.5);
+    box-shadow: 0 0 40px rgba(0, 230, 118, 0.15), 0 0 80px rgba(0, 230, 118, 0.05);
+}
+
+.display-light-card .road-name-big {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.display-light-card .traffic-light {
+    padding: 18px 14px;
+    gap: 14px;
+}
+
+.display-light-card .light-bulb {
+    width: 60px;
+    height: 60px;
+}
+
+.display-vehicle-count {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.display-vehicle-count span {
+    color: var(--text-primary);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.display-footer {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 20px;
+}
+
+
+/* ── Responsive ──────────────────────────────────────── */
+
+@media (max-width: 900px) {
+    .dashboard-main {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    .lights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .info-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        padding: 12px 16px;
+    }
+    .sim-area {
+        padding: 16px;
+    }
+    .sidebar {
+        padding: 20px 16px;
+    }
+    .lights-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .display-lights-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .info-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}

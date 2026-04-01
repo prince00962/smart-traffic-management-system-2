@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Traffic — Admin Login</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="login-page">
+
+    <!-- ── Login Card ── -->
+    <div class="login-box">
+
+        <!-- Logo / Branding -->
+        <div class="login-logo">
+            <div class="logo-icon">🚦</div>
+            <h1>
+                Smart Traffic
+                <span>Control System v1.0</span>
+            </h1>
+        </div>
+
+        <h2>Admin Login</h2>
+        <p>Authorized personnel only. Enter credentials.</p>
+
+        <!-- Login Form -->
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="admin@traffic.com" autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+
+        <button class="btn btn-primary" id="loginBtn">
+      🔐 &nbsp;Access Dashboard
+    </button>
+
+        <!-- Error Message (hidden by default) -->
+        <div class="error-msg hidden" id="loginError"></div>
+
+    </div>
+
+    <!-- Firebase + Script -->
+    <script type="module">
+        import { auth } from './firebase.js';
+        import { signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // If already logged in, redirect to dashboard
+        onAuthStateChanged(auth, (user) => {
+            if (user) window.location.href = 'dashboard.html';
+        });
+
+        // Login button handler
+        document.getElementById('loginBtn').addEventListener('click', async () => {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            
+            errorEl.classList.add('hidden');
+            
+            if (!email || !password) {
+                errorEl.textContent = '⚠ Please enter both email and password.';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+            
+            try {
+                // Attempt Firebase sign-in
+                await signInWithEmailAndPassword(auth, email, password);
+                window.location.href = 'dashboard.html';
+            } catch (err) {
+                // Show human-readable error
+                errorEl.textContent = '✕ ' + friendlyError(err.code);
+                errorEl.classList.remove('hidden');
+            }
+        });
+
+        // Allow Enter key on password field
+        document.getElementById('loginPassword').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') document.getElementById('loginBtn').click();
+        });
+
+        function friendlyError(code) {
+            const map = {
+                'auth/invalid-email': 'Invalid email address format.',
+                'auth/user-not-found': 'No account found with this email.',
+                'auth/wrong-password': 'Incorrect password. Try again.',
+                'auth/invalid-credential': 'Invalid credentials. Check email & password.',
+                'auth/too-many-requests': 'Too many attempts. Please wait a moment.',
+                'auth/network-request-failed': 'Network error. Check your connection.',
+            };
+            return map[code] || 'Login failed. Please try again.';
+        }
+    </script>
+
+</body>
+
+</html>
